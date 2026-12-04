@@ -2,10 +2,12 @@ version: 0
 
 platforms:
   - Linux x86_64
+  - Windows x86_64
 
 from:
   language: c
   static.linux: out/common_libs/linux/libggml.a
+  static.windows: out/common_libs/windows/ggml.lib
   headers:
     - include/llama.h
   extern:
@@ -30,6 +32,16 @@ to:
     - out/common_libs/linux/libllama.a
     - out/common_libs/linux/libllama-common.a
     - out/common_libs/linux/libmtmd.a
+  add_libs.static.windows:
+    - ucrt.lib
+    - advapi32.lib
+    - vulkan-1.lib
+    - out/common_libs/windows/ggml-base.lib
+    - out/common_libs/windows/ggml-cpu.lib
+    - out/common_libs/windows/ggml-vulkan.lib
+    - out/common_libs/windows/llama.lib
+    - out/common_libs/windows/llama-common.lib
+    - out/common_libs/windows/mtmd.lib
   trim_prefix:
     functions: [llama_, gguf_, ggml_]
     types:     [llama_, gguf_, ggml_]

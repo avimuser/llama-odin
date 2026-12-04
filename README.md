@@ -3,7 +3,7 @@
 Bindings for `llama.cpp` in `odin` using `runic`
 
 ## TODO
-  - [ ] Add windows support
+  - [ ] Fix generation on windows
   - [ ] Other backend support?
 
 ## Usage
@@ -11,6 +11,8 @@ Bindings for `llama.cpp` in `odin` using `runic`
 Copy everything in `out/` into your source tree
 
 ## How the bundled libraries were built
+
+llama.cpp version v1.1.0
 
 ```sh
 cmake -B build -G Ninja \
@@ -30,3 +32,5 @@ cmake -B build -G Ninja \
 cmake --build build --config Release --parallel
 cmake --install build --prefix install
 ```
+
+On windows `--preset x64-windows-llvm-release` was added to optimize file size
