@@ -1,0 +1,40 @@
+version: 0
+
+platforms:
+  - Linux x86_64
+
+from:
+  language: c
+  static.linux: out/common_libs/linux/libggml.a
+  headers:
+    - include/mtmd.h
+    - include/mtmd-helper.h
+  extern:
+    - "include/ggml.h"
+    - "include/gguf.h"
+    - "include/llama.h"
+
+to:
+  language: odin
+  package: mtmd
+  out: out/mtmd/mtmd.odin
+  add_libs.static.linux:
+    - stdc++
+    - vulkan
+    - gomp
+    - out/common_libs/linux/libggml-base.a
+    - out/common_libs/linux/libggml-cpu.a
+    - out/common_libs/linux/libggml-vulkan.a
+    - out/common_libs/linux/libllama.a
+    - out/common_libs/linux/libllama-common.a
+    - out/common_libs/linux/libmtmd.a
+  trim_prefix:
+    functions: [mtmd_, llama_, gguf_, ggml_]
+    types:     [mtmd_, llama_, gguf_, ggml_]
+    constants: [MTMD_, LLAMA_, GGUF_, GGML_]
+  extern:
+    trim_prefix: true
+    sources:
+      "include/ggml.h": "../ggml"
+      "include/gguf.h": "../gguf"
+      "include/llama.h": "../llama"

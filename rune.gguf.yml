@@ -1,0 +1,35 @@
+version: 0
+
+platforms:
+  - Linux x86_64
+
+from:
+  language: c
+  static.linux: out/common_libs/linux/libggml.a
+  headers:
+    - include/gguf.h
+  extern:
+    - "include/ggml.h"
+
+to:
+  language: odin
+  package: gguf
+  out: out/gguf/gguf.odin
+  add_libs.static.linux:
+    - stdc++
+    - vulkan
+    - gomp
+    - out/common_libs/linux/libggml-base.a
+    - out/common_libs/linux/libggml-cpu.a
+    - out/common_libs/linux/libggml-vulkan.a
+    - out/common_libs/linux/libllama.a
+    - out/common_libs/linux/libllama-common.a
+    - out/common_libs/linux/libmtmd.a
+  trim_prefix:
+    functions: [gguf_, ggml_]
+    types:     [gguf_, ggml_]
+    constants: [GGUF_, GGML_]
+  extern:
+    trim_prefix: true
+    sources:
+      "include/ggml.h": "../ggml"

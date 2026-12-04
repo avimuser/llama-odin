@@ -1,0 +1,35 @@
+version: 0
+
+platforms:
+  - Linux x86_64
+
+from:
+  language: c
+  static.linux: out/common_libs/linux/libggml.a
+  headers:
+    - include/ggml.h
+    - include/ggml-backend.h
+  overwrite:
+    functions:
+      ggml_cast.name: cast_
+      ggml_backend_dev_type.name: backend_dev_type_f
+      ggml_backend_graph_copy.name: backend_graph_copy_f
+
+to:
+  language: odin
+  package: ggml
+  out: out/ggml/ggml.odin
+  add_libs.static.linux:
+    - stdc++
+    - vulkan
+    - gomp
+    - out/common_libs/linux/libggml-base.a
+    - out/common_libs/linux/libggml-cpu.a
+    - out/common_libs/linux/libggml-vulkan.a
+    - out/common_libs/linux/libllama.a
+    - out/common_libs/linux/libllama-common.a
+    - out/common_libs/linux/libmtmd.a
+  trim_prefix:
+    functions: [ggml_]
+    types:     [ggml_]
+    constants: [GGML_]
