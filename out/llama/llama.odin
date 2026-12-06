@@ -1,8 +1,7 @@
-#+build linux amd64
+#+build linux amd64, windows amd64
 package llama
 
 import "../ggml"
-import "../gguf"
 
 DEFAULT_SEED :: 4294967295
 TOKEN_NULL :: -1
@@ -210,8 +209,8 @@ reset_func_ptr_anon_3 :: #type proc "c" (smpl: ^sampler)
 clone_func_ptr_anon_4 :: #type proc "c" (smpl: ^sampler) -> ^sampler
 free_func_ptr_anon_5 :: #type proc "c" (smpl: ^sampler)
 backend_init_func_ptr_anon_6 :: #type proc "c" (smpl: ^sampler, buft: backend_buffer_type_t, n_outputs_max_per_seq: u32) -> b8
-backend_accept_func_ptr_anon_7 :: #type proc "c" (smpl: ^sampler, ctx: ^gguf.context_, gf: ^ggml.cgraph, selected_token: ^ggml.tensor)
-backend_apply_func_ptr_anon_8 :: #type proc "c" (smpl: ^sampler, ctx: ^gguf.context_, gf: ^ggml.cgraph, data: ^sampler_data)
+backend_accept_func_ptr_anon_7 :: #type proc "c" (smpl: ^sampler, ctx: ^ggml.context_, gf: ^ggml.cgraph, selected_token: ^ggml.tensor)
+backend_apply_func_ptr_anon_8 :: #type proc "c" (smpl: ^sampler, ctx: ^ggml.context_, gf: ^ggml.cgraph, data: ^sampler_data)
 backend_set_input_func_ptr_anon_9 :: #type proc "c" (smpl: ^sampler)
 backend_reset_func_ptr_anon_10 :: #type proc "c" (smpl: ^sampler)
 copy_state_func_ptr_anon_11 :: #type proc "c" (src: ^sampler, dst: ^sampler)
@@ -328,7 +327,7 @@ foreign llama_runic {
     detach_threadpool :: proc(ctx: ^context_) ---
 
     @(link_name = "llama_model_init_from_user")
-    model_init_from_user :: proc(metadata: ^gguf.context_, set_tensor_data: model_set_tensor_data_t, set_tensor_data_ud: rawptr, params: model_params) -> ^model ---
+    model_init_from_user :: proc(metadata: ^ggml.context_, set_tensor_data: model_set_tensor_data_t, set_tensor_data_ud: rawptr, params: model_params) -> ^model ---
 
     @(link_name = "llama_model_load_from_file")
     model_load_from_file :: proc(path_model: cstring, params: model_params) -> ^model ---
@@ -1008,6 +1007,18 @@ foreign llama_runic {
 }
 
 when (ODIN_OS == .Linux) {
+
+when (ODIN_OS == .Linux) {
     foreign import llama_runic { "../common_libs/linux/libggml.a", "system:stdc++", "system:vulkan", "system:gomp", "../common_libs/linux/libggml-base.a", "../common_libs/linux/libggml-cpu.a", "../common_libs/linux/libggml-vulkan.a", "../common_libs/linux/libllama.a", "../common_libs/linux/libllama-common.a", "../common_libs/linux/libmtmd.a" }
 } 
+
+}
+
+when (ODIN_OS == .Windows) {
+
+when (ODIN_OS == .Windows) {
+    foreign import llama_runic { "../common_libs/windows/ggml.lib", "system:ucrt.lib", "system:advapi32.lib", "system:vulkan-1.lib", "../common_libs/windows/ggml-base.lib", "../common_libs/windows/ggml-cpu.lib", "../common_libs/windows/ggml-vulkan.lib", "../common_libs/windows/llama.lib", "../common_libs/windows/llama-common.lib", "../common_libs/windows/mtmd.lib" }
+} 
+
+}
 
