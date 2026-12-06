@@ -1,4 +1,4 @@
-#+build linux amd64
+#+build linux amd64, windows amd64
 package gguf
 
 import "../ggml"
@@ -204,6 +204,18 @@ foreign gguf_runic {
 }
 
 when (ODIN_OS == .Linux) {
+
+when (ODIN_OS == .Linux) {
     foreign import gguf_runic { "../common_libs/linux/libggml.a", "system:stdc++", "system:vulkan", "system:gomp", "../common_libs/linux/libggml-base.a", "../common_libs/linux/libggml-cpu.a", "../common_libs/linux/libggml-vulkan.a", "../common_libs/linux/libllama.a", "../common_libs/linux/libllama-common.a", "../common_libs/linux/libmtmd.a" }
 } 
+
+}
+
+when (ODIN_OS == .Windows) {
+
+when (ODIN_OS == .Windows) {
+    foreign import gguf_runic { "../common_libs/windows/ggml.lib", "system:ucrt.lib", "system:advapi32.lib", "system:vulkan-1.lib", "../common_libs/windows/ggml-base.lib", "../common_libs/windows/ggml-cpu.lib", "../common_libs/windows/ggml-vulkan.lib", "../common_libs/windows/llama.lib", "../common_libs/windows/llama-common.lib", "../common_libs/windows/mtmd.lib" }
+} 
+
+}
 
